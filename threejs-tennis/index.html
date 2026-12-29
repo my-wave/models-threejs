@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courtside POV — Tennis, Basketball & Baseball</title>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hud">
+      <header id="top">
+        <div id="sport-name">TENNIS</div>
+        <nav id="sports">
+          <button data-sport="0"><kbd>1</kbd>Tennis</button>
+          <button data-sport="1"><kbd>2</kbd>Basketball</button>
+          <button data-sport="2"><kbd>3</kbd>Baseball</button>
+        </nav>
+      </header>
+      <div id="crosshair"></div>
+      <div id="target"><span></span><em id="target-dist"></em></div>
+      <div id="status"></div>
+      <div id="power">
+        <div id="power-label"><span>POWER</span><span id="power-value">0%</span></div>
+        <div id="power-track"><div id="power-fill"></div></div>
+      </div>
+      <aside id="help">
+        <p id="help-sport"></p>
+        <p><kbd>Mouse</kbd> aim &nbsp; <kbd>Hold LMB</kbd> charge &nbsp; <kbd>Release</kbd> play</p>
+        <p><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> sport &nbsp; <kbd>R</kbd> new ball &nbsp; <kbd>Esc</kbd> free cursor</p>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
