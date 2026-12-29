@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jet Ski Simulator — Open Ocean</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1a2a; font-family: ui-monospace, Menlo, Consolas, monospace; }
+      canvas { display: block; touch-action: none; }
+      .panel { position: fixed; left: 16px; padding: 10px 14px; border-radius: 8px; color: #fff; background: rgba(5, 12, 20, 0.55); pointer-events: none; }
+      #hud { top: 16px; font-size: 18px; font-weight: 700; white-space: pre; border-left: 4px solid #b8ff00; }
+      #help { bottom: 16px; font-size: 12px; line-height: 1.6; max-width: calc(100% - 60px); animation: fade 1s 12s forwards; }
+      @keyframes fade { to { opacity: 0; } }
+      #help b { color: #b8ff00; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud" class="panel"></div>
+    <div id="help" class="panel">
+      <b>W</b> throttle · <b>S</b> brake / reverse · <b>A D</b> steer · <b>Shift</b> lean in · <b>Space</b> sit / stand · <b>V</b> camera · <b>R</b> reset · drag to orbit<br />
+      Gamepad: <b>RT LT</b> throttle / reverse · <b>stick</b> steer · <b>LB RB</b> lean · <b>Y</b> camera · <b>A</b> stand<br />
+      The jet only steers under thrust: keep the throttle on through turns.
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
