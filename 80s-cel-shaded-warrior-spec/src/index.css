@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: #e9e5de;
+  color: #241c22;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.stage {
+  background: radial-gradient(ellipse at 50% 45%, #fdfcfa 0%, #f3f1ed 48%, #c8c4bd 100%);
+}
+.stage canvas {
+  display: block;
+  touch-action: none;
+}
+input[type="range"] {
+  accent-color: #a8292f;
+}
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #bdb3a8 transparent;
+}
