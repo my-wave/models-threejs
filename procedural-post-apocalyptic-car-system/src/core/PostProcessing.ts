@@ -89,11 +89,11 @@ class SSAOScenePass extends Pass {
   private readonly composite: THREE.ShaderMaterial;
   private readonly quad = new FullScreenQuad();
 
-  constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.PerspectiveCamera) {
+  constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.PerspectiveCamera, targetType: THREE.TextureDataType) {
     super();
-    this.sceneTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+    this.sceneTarget = new THREE.WebGLRenderTarget(1, 1, { type: targetType });
     this.sceneTarget.depthTexture = new THREE.DepthTexture(1, 1);
-    this.aoTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
+    this.aoTarget = new THREE.WebGLRenderTarget(1, 1, { type: targetType, depthBuffer: false });
     this.aoMaterial = new THREE.ShaderMaterial({
       vertexShader: QUAD_VERT,
       fragmentShader: AO_FRAG,
@@ -196,10 +196,16 @@ export class PostProcessing {
   private readonly bloom: UnrealBloomPass;
   private readonly output = new OutputPass();
   private readonly grade = new ShaderPass(GRADE_SHADER);
+  private useFallback = false;
 
-  constructor(private readonly renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
-    this.composer = new EffectComposer(renderer);
-    this.ssao = new SSAOScenePass(scene, camera);
+  constructor(private readonly renderer: THREE.WebGLRenderer, private readonly scene: THREE.Scene, private readonly camera: THREE.PerspectiveCamera) {
+    const supportsHalfFloat =
+      renderer.extensions.has('EXT_color_buffer_half_float') ||
+      renderer.extensions.has('EXT_color_buffer_float');
+    const targetType = supportsHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType;
+    const composerTarget = new THREE.WebGLRenderTarget(1, 1, { type: targetType });
+    this.composer = new EffectComposer(renderer, composerTarget);
+    this.ssao = new SSAOScenePass(scene, camera, targetType);
     this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.4, 1.2);
     this.composer.addPass(this.ssao);
     this.composer.addPass(this.bloom);
@@ -221,9 +227,20 @@ export class PostProcessing {
   }
 
   render(): void {
+    if (this.useFallback) {
+      this.renderer.setRenderTarget(null);
+      this.renderer.render(this.scene, this.camera);
+      return;
+    }
     this.grade.uniforms.uTime.value = sharedUniforms.uTime.value;
     this.grade.uniforms.uSeason.value = sharedUniforms.uSeason.value;
-    this.composer.render();
+    try {
+      this.composer.render();
+    } catch {
+      this.useFallback = true;
+      this.renderer.setRenderTarget(null);
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 
   dispose(): void {
