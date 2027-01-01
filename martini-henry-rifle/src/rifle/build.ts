@@ -326,7 +326,7 @@ export function buildRifle() {
   screw(guard, [-2.2, -3.45, 1.05], 0.24, "z");
 
   const trig = part("GEO_Trigger", tga, PIVOTS.trigger, [0, -5, 6]);
-  add(trig, sweep([[-3.4, -3.2], [-2.95, -4.2], [-3.05, -5.15], [-3.75, -5.95]], (t) => [0.34 - t * 0.08, 0.34 - t * 0.2]), M.edge);
+  add(trig, sweep([[-3.4, -3.2], [-3.45, -4.2], [-3.3, -5.15], [-2.85, -5.9]], (t) => [0.34 - t * 0.08, 0.34 - t * 0.2]), M.edge);
   add(trig, cyl(0.38, 1.0, "z", [...PIVOTS.trigger] as V3), M.steel);
 
   const swivel = part("GEO_Sling_Swivel_Front_Guard", tga, [0.9, -3.9, 0], [7, -3, 0]);
